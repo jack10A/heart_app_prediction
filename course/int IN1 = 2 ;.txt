@@ -1,0 +1,59 @@
+int IN1 = 2 ;
+int IN2 = 3 ;
+int IN3 = 4 ;
+int IN4 = 5 ;
+char state ;
+
+void setup() {
+  
+Serial.begin(9600);
+pinMode(IN1 , OUTPUT);
+pinMode(IN2 , OUTPUT);
+pinMode(IN3 , OUTPUT);
+pinMode(IN4 , OUTPUT);
+
+}
+
+void loop() {
+  
+if (Serial.available() >0) {
+  state = Serial.read();
+ Serial.println(state);
+
+  if (state == 'F') {
+    digitalWrite(IN1 , HIGH);
+    digitalWrite(IN2 , LOW);
+    digitalWrite(IN3 , HIGH);
+    digitalWrite(IN4 , LOW);
+    }
+    
+  else if (state == 'B') {
+    digitalWrite(IN1 , LOW);
+    digitalWrite(IN2 , HIGH);
+    digitalWrite(IN3 , LOW);
+    digitalWrite(IN4 , HIGH);
+    }
+    
+  else if (state == 'L') {
+    digitalWrite(IN1 , HIGH);
+    digitalWrite(IN2 , LOW);
+    digitalWrite(IN3 , LOW);
+    digitalWrite(IN4 , HIGH);
+    }
+    
+  else if (state == 'R') {
+    digitalWrite(IN1 , LOW);
+    digitalWrite(IN2 , HIGH);
+    digitalWrite(IN3 , HIGH);
+    digitalWrite(IN4 , LOW);
+    }
+  
+    else if (state == 'S') {
+    digitalWrite(IN1 , LOW);
+    digitalWrite(IN2 , LOW);
+    digitalWrite(IN3 , LOW);
+    digitalWrite(IN4 , LOW);
+    }
+    
+  }
+}
